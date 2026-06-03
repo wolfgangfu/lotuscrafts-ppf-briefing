@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Post-Purchase Flow: Creative Briefing – Lotuscrafts</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:'Inter',sans-serif; color:#1a1a1a; background:#f8f8f6; line-height:1.6; }
+  .page { max-width:1200px; margin:0 auto; padding:40px 32px; }
+
+  /* Header */
+  .doc-header { text-align:center; padding:48px 0 40px 0; border-bottom:2px solid #222; margin-bottom:48px; }
+  .doc-header h1 { font-size:32px; font-weight:700; letter-spacing:-0.5px; margin-bottom:6px; }
+  .doc-header .subtitle { font-size:16px; color:#666; margin-bottom:20px; }
+  .doc-header .meta { font-size:13px; color:#999; }
+
+  /* Nav */
+  .flow-nav { background:#fff; border:1px solid #e0e0e0; border-radius:8px; padding:20px 28px; margin-bottom:48px; }
+  .flow-nav h2 { font-size:12px; text-transform:uppercase; letter-spacing:2px; color:#5C6B5A; margin-bottom:14px; font-weight:600; }
+  .nav-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:8px; }
+  .nav-item { display:block; padding:10px 14px; background:#f5f1eb; border-radius:6px; text-decoration:none; color:#2C2C2C; font-size:13px; font-weight:500; transition:background 0.15s; }
+  .nav-item:hover { background:#e8e4dc; }
+  .nav-item .nav-label { font-size:11px; color:#5C6B5A; text-transform:uppercase; letter-spacing:1px; display:block; margin-bottom:2px; }
+
+  /* Flow diagram */
+  .flow-diagram { background:#2C2C2C; color:#fff; border-radius:8px; padding:28px 32px; margin-bottom:48px; }
+  .flow-diagram h2 { font-size:12px; text-transform:uppercase; letter-spacing:2px; color:#8FB08D; margin-bottom:20px; font-weight:600; }
+  .flow-row { display:flex; align-items:flex-start; gap:0; margin-bottom:12px; }
+  .flow-step { background:#3A3A3A; border-radius:6px; padding:12px 14px; min-width:130px; flex-shrink:0; }
+  .flow-step .fs-num { font-size:11px; color:#8FB08D; text-transform:uppercase; letter-spacing:1px; }
+  .flow-step .fs-name { font-size:13px; font-weight:600; margin-top:3px; }
+  .flow-step .fs-delay { font-size:11px; color:#999; margin-top:2px; }
+  .flow-arrow { font-size:18px; color:#555; padding:0 8px; line-height:44px; }
+  .flow-split { background:#1A2A1A; border:1px solid #5C6B5A; border-radius:6px; padding:10px 16px; font-size:12px; color:#8FB08D; flex-shrink:0; align-self:center; }
+  .flow-branch { display:flex; flex-direction:column; gap:8px; }
+  .flow-branch-item { background:#3A4A3A; border-radius:6px; padding:10px 14px; font-size:12px; color:#ccc; min-width:130px; }
+  .flow-branch-item strong { display:block; color:#fff; font-size:13px; margin-bottom:1px; }
+
+  /* Email section */
+  .email-section { margin-bottom:72px; }
+  .email-header { display:flex; align-items:center; gap:16px; margin-bottom:24px; padding-bottom:16px; border-bottom:2px solid #2C2C2C; }
+  .email-badge { background:#5C6B5A; color:#fff; font-size:13px; font-weight:700; padding:6px 14px; border-radius:4px; white-space:nowrap; flex-shrink:0; }
+  .email-title { font-size:22px; font-weight:700; }
+  .email-subtitle { font-size:14px; color:#666; margin-top:2px; }
+
+  /* Two column */
+  .email-content { display:grid; grid-template-columns:340px 1fr; gap:32px; align-items:start; }
+  @media (max-width:960px) { .email-content { grid-template-columns:1fr; } }
+
+  /* Left: info */
+  .info-block { margin-bottom:20px; }
+  .info-block h3 { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:#5C6B5A; margin-bottom:8px; font-weight:600; }
+  .info-block p, .info-block li { font-size:13px; color:#333; line-height:1.6; }
+  .info-block ul { list-style:none; padding:0; }
+  .info-block ul li { padding:3px 0 3px 18px; position:relative; }
+  .info-block ul li:before { content:"→"; position:absolute; left:0; color:#5C6B5A; }
+  .kv-table { width:100%; border-collapse:collapse; }
+  .kv-table td { padding:5px 0; font-size:13px; vertical-align:top; border-bottom:1px solid #f0f0f0; }
+  .kv-table td:first-child { font-weight:600; width:90px; color:#888; padding-right:12px; }
+
+  /* Subjects */
+  .subjects { background:#f5f1eb; border-radius:6px; padding:12px 16px; margin-top:6px; }
+  .subjects .variant { font-size:12px; margin-bottom:4px; color:#333; }
+  .subjects .variant strong { color:#5C6B5A; margin-right:6px; }
+
+  /* Preview */
+  .preview-wrap { border:1px solid #ddd; border-radius:8px; overflow:hidden; box-shadow:0 2px 12px rgba(0,0,0,0.07); }
+  .preview-bar { background:#eee; padding:8px 14px; font-size:11px; color:#666; text-transform:uppercase; letter-spacing:1px; border-bottom:1px solid #ddd; display:flex; justify-content:space-between; align-items:center; }
+  .preview-bar a { color:#5C6B5A; font-size:11px; text-decoration:none; font-weight:600; }
+  .preview-bar a:hover { text-decoration:underline; }
+  iframe { width:100%; height:780px; border:none; display:block; background:#fff; }
+
+  /* Tag */
+  .tag { display:inline-block; font-size:11px; padding:2px 8px; border-radius:3px; font-weight:600; margin-right:4px; }
+  .tag-yoga { background:#e8f0e8; color:#3a5a3a; }
+  .tag-meditation { background:#e8e4f0; color:#3a3060; }
+  .tag-all { background:#f0ede8; color:#5C6B5A; }
+  .tag-ab { background:#fff0d0; color:#7a5200; }
+
+  /* Section divider */
+  .section-divider { border:none; border-top:1px solid #e0e0e0; margin:0 0 48px 0; }
+
+  /* Checklist */
+  .checklist { background:#fff; border:1px solid #e0e0e0; border-radius:6px; padding:16px 18px; margin-top:16px; }
+  .checklist h3 { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:#5C6B5A; margin-bottom:10px; font-weight:600; }
+  .checklist label { display:flex; align-items:flex-start; gap:8px; font-size:12px; color:#333; padding:3px 0; cursor:pointer; }
+  .checklist input[type=checkbox] { margin-top:2px; flex-shrink:0; accent-color:#5C6B5A; }
+  .checklist .warn { color:#cc4400; font-weight:600; }
+
+  /* TODOs box */
+  .todo-box { background:#fffaf0; border:1px solid #e0c080; border-radius:6px; padding:16px 20px; margin-top:16px; }
+  .todo-box h3 { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:#8a6000; margin-bottom:8px; font-weight:600; }
+  .todo-box ul { list-style:none; padding:0; }
+  .todo-box li { font-size:12px; color:#5a4000; padding:3px 0 3px 16px; position:relative; }
+  .todo-box li:before { content:"◎"; position:absolute; left:0; color:#c08000; font-size:10px; top:4px; }
+
+  footer { text-align:center; padding:40px 0 24px 0; font-size:12px; color:#999; border-top:1px solid #e0e0e0; margin-top:48px; }
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- HEADER -->
+<div class="doc-header">
+  <h1>Post-Purchase Flow: Creative Briefing</h1>
+  <div class="subtitle">8 Email-Templates zur Pruefung &mdash; E1 bis E4 &middot; Yoga- und Meditationspfad</div>
+  <div class="meta">Lotuscrafts &middot; Stand 03.06.2026 &middot; CRM / Retention</div>
+</div>
+
+<!-- NAVIGATION -->
+<div class="flow-nav">
+  <h2>Schnellnavigation</h2>
+  <div class="nav-grid">
+    <a class="nav-item" href="#e1"><span class="nav-label">E1 &middot; Alle Kaeufer</span>Bestellbestaetigung +</a>
+    <a class="nav-item" href="#e2-yoga"><span class="nav-label">E2 &middot; Yoga-Pfad</span>Tutorial: Yogamatte</a>
+    <a class="nav-item" href="#e2-meditation"><span class="nav-label">E2 &middot; Meditations-Pfad</span>Tutorial: Meditationskissen</a>
+    <a class="nav-item" href="#e3-a"><span class="nav-label">E3 &middot; Variante A</span>Founder Story: Wolfgang</a>
+    <a class="nav-item" href="#e3-b"><span class="nav-label">E3 &middot; Variante B</span>Team: Wer wir sind</a>
+    <a class="nav-item" href="#e3-c"><span class="nav-label">E3 &middot; Variante C</span>Community: Circle Studio</a>
+    <a class="nav-item" href="#e4-yoga"><span class="nav-label">E4 &middot; Yoga-Pfad</span>Cross-Sell: Zubehoer</a>
+    <a class="nav-item" href="#e4-meditation"><span class="nav-label">E4 &middot; Meditations-Pfad</span>Cross-Sell: Zubehoer</a>
+  </div>
+</div>
+
+<!-- FLOW DIAGRAM -->
+<div class="flow-diagram">
+  <h2>Flow-Architektur</h2>
+  <div style="overflow-x:auto;">
+    <table style="border-collapse:separate;border-spacing:0;width:100%;font-size:12px;color:#ccc;">
+      <tr>
+        <td style="padding:6px 10px;background:#3A3A3A;border-radius:6px;text-align:center;"><strong style="color:#fff;font-size:13px;">Trigger</strong><br><span style="color:#8FB08D;">Placed Order</span></td>
+        <td style="padding:0 8px;text-align:center;color:#555;font-size:18px;">→</td>
+        <td style="padding:6px 10px;background:#3A3A3A;border-radius:6px;text-align:center;"><strong style="color:#fff;font-size:13px;">E1</strong><br><span style="color:#8FB08D;">Sofort</span><br>Bestellbestaetigung</td>
+        <td style="padding:0 8px;text-align:center;color:#555;font-size:18px;">→</td>
+        <td style="padding:6px 10px;background:#1A2A1A;border:1px solid #5C6B5A;border-radius:6px;text-align:center;color:#8FB08D;font-size:12px;"><strong style="display:block;color:#fff;margin-bottom:2px;">Split</strong>Yoga / Meditation</td>
+        <td style="padding:0 8px;text-align:center;color:#555;font-size:18px;">→</td>
+        <td style="padding:6px 10px;background:#3A4A3A;border-radius:6px;text-align:center;"><strong style="color:#fff;font-size:13px;">E2</strong><br><span style="color:#8FB08D;">Tag 3</span><br>Tutorial</td>
+        <td style="padding:0 8px;text-align:center;color:#555;font-size:18px;">→</td>
+        <td style="padding:6px 10px;background:#3A3A3A;border-radius:6px;text-align:center;"><strong style="color:#fff;font-size:13px;">E3</strong><br><span style="color:#8FB08D;">Tag 7</span><br>A/B/C-Test</td>
+        <td style="padding:0 8px;text-align:center;color:#555;font-size:18px;">→</td>
+        <td style="padding:6px 10px;background:#3A4A3A;border-radius:6px;text-align:center;"><strong style="color:#fff;font-size:13px;">E4</strong><br><span style="color:#8FB08D;">Tag 21</span><br>Cross-Sell</td>
+      </tr>
+    </table>
+  </div>
+  <p style="font-size:12px;color:#888;margin-top:16px;">Trigger: Placed Order &middot; Flow-Filter: ppf_active=false, kein Sunset-Suppression, kein B2B &middot; §7 Abs. 3 UWG (kein separater DOI erforderlich)</p>
+</div>
+
+<!-- ======================================================= -->
+<!-- E1                                                        -->
+<!-- ======================================================= -->
+<div class="email-section" id="e1">
+  <div class="email-header">
+    <div class="email-badge">E1</div>
+    <div>
+      <div class="email-title">Bestellbestaetigung +</div>
+      <div class="email-subtitle">
+        <span class="tag tag-all">Alle Kaeufer</span>
+        Versand: sofort nach Placed Order
+      </div>
+    </div>
+  </div>
+
+  <div class="email-content">
+    <div>
+      <div class="info-block">
+        <h3>Ziel</h3>
+        <p>Kaufbestaetigung + erster Praxis-Tipp je nach Kategorie. Kein Upsell, kein Discount.</p>
+      </div>
+      <div class="info-block">
+        <h3>Subject Lines (A/B/C-Test)</h3>
+        <div class="subjects">
+          <div class="variant"><strong>A</strong> Deine Bestellung ist bei uns eingegangen ✨</div>
+          <div class="variant"><strong>B</strong> Dein Paket ist in Vorbereitung, {{ first_name }}</div>
+          <div class="variant"><strong>C</strong> Noch vor dem Auspacken: Ein Tipp fuer deine neue Bestellung</div>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>Inhalt</h3>
+        <ul>
+          <li>Bestellnummer + Tracking-CTA</li>
+          <li>Praxis-Tipp Meditation (wenn Kissen/Zafu/Zabuton/Mala/Augenkissen)</li>
+          <li>Praxis-Tipp Yoga (alle anderen Produkte)</li>
+          <li>Kontakt info@lotuscrafts.com</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>Liquid-Logik</h3>
+        <p style="font-family:monospace;font-size:12px;background:#f5f1eb;padding:10px 12px;border-radius:4px;line-height:1.8;">
+          {% if event.extra.line_items[0]<br>.product_type contains "Meditation"<br>or title contains "Zafu" ... %}<br>
+          &nbsp;&nbsp;→ Meditation-Tipp<br>
+          {% else %}<br>
+          &nbsp;&nbsp;→ Yoga-Tipp<br>
+          {% endif %}
+        </p>
+      </div>
+      <div class="checklist">
+        <h3>Freigabe-Checkliste</h3>
+        <label><input type="checkbox"> Tracking-URL Liquid korrekt: <code>{{ event.TrackingURL }}</code></label>
+        <label><input type="checkbox"> Bestellnummer: <code>{{ event.OrderNumber }}</code></label>
+        <label><input type="checkbox"> Conditional Split getestet (Meditation vs. Yoga)</label>
+        <label><input type="checkbox"> §7 Abs. 3 UWG Footer vorhanden</label>
+        <label><input type="checkbox"> <span class="warn">TODO: Stefan prueft Shopify-Checkout Bestandskundenhinweis</span></label>
+      </div>
+    </div>
+    <div>
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span>Vorschau: E1 Bestellbestaetigung</span>
+          <a href="emails/e1_bestellbestaetigung_plus.html" target="_blank">In neuem Tab &rarr;</a>
+        </div>
+        <iframe src="emails/e1_bestellbestaetigung_plus.html" title="E1 Bestellbestaetigung Plus"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ======================================================= -->
+<!-- E2 YOGA                                                   -->
+<!-- ======================================================= -->
+<div class="email-section" id="e2-yoga">
+  <div class="email-header">
+    <div class="email-badge">E2 / Yoga</div>
+    <div>
+      <div class="email-title">Tutorial: Deine Matte und du</div>
+      <div class="email-subtitle">
+        <span class="tag tag-yoga">Yoga-Pfad</span>
+        Versand: Tag 3 nach Placed Order
+      </div>
+    </div>
+  </div>
+
+  <div class="email-content">
+    <div>
+      <div class="info-block">
+        <h3>Ziel</h3>
+        <p>Mehrwert-Email mit Tutorial-Video. Keine Produktwerbung. Vertrauen durch echten Praxis-Inhalt.</p>
+      </div>
+      <div class="info-block">
+        <h3>Subject Lines</h3>
+        <div class="subjects">
+          <div class="variant"><strong>A</strong> Ein Tipp, bevor du das erste Mal auf die Matte gehst</div>
+          <div class="variant"><strong>B</strong> Deine Matte &mdash; und wie du das Beste rausholst</div>
+          <div class="variant"><strong>C</strong> {{ first_name }}, ein kurzer Tipp fuer die ersten Sessions</div>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>Tutorial-Video</h3>
+        <p>YouTube: Yoga Matten im Vergleich &mdash; Praxistest<br>
+        <a href="https://www.youtube.com/watch?v=5wYr_IXtAFM" target="_blank" style="color:#5C6B5A;font-size:13px;">youtu.be/5wYr_IXtAFM</a></p>
+      </div>
+      <div class="info-block">
+        <h3>Pflege-Tipp</h3>
+        <p>Leicht feuchtes Tuch nach jeder Session. Matten-Reiniger fuer Naturkautschuk.</p>
+      </div>
+      <div class="checklist">
+        <h3>Freigabe-Checkliste</h3>
+        <label><input type="checkbox"> YouTube-Link funktioniert</label>
+        <label><input type="checkbox"> Thumbnail laedt korrekt</label>
+        <label><input type="checkbox"> Play-Icon Overlay sichtbar</label>
+        <label><input type="checkbox"> Outlook-Fallback getestet</label>
+      </div>
+    </div>
+    <div>
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span>Vorschau: E2 Yoga Tutorial</span>
+          <a href="emails/e2_yoga_tutorial.html" target="_blank">In neuem Tab &rarr;</a>
+        </div>
+        <iframe src="emails/e2_yoga_tutorial.html" title="E2 Yoga Tutorial"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ======================================================= -->
+<!-- E2 MEDITATION                                             -->
+<!-- ======================================================= -->
+<div class="email-section" id="e2-meditation">
+  <div class="email-header">
+    <div class="email-badge">E2 / Meditation</div>
+    <div>
+      <div class="email-title">Tutorial: Dein erstes Mal auf dem Kissen</div>
+      <div class="email-subtitle">
+        <span class="tag tag-meditation">Meditations-Pfad</span>
+        Versand: Tag 3 nach Placed Order
+      </div>
+    </div>
+  </div>
+
+  <div class="email-content">
+    <div>
+      <div class="info-block">
+        <h3>Ziel</h3>
+        <p>Mehrwert-Email mit Tutorial-Video zum Kissen. Sitzhaltungen, Sitzhoehe erklaeren.</p>
+      </div>
+      <div class="info-block">
+        <h3>Subject Lines</h3>
+        <div class="subjects">
+          <div class="variant"><strong>A</strong> Bevor du dich das erste Mal draufsetzt &mdash; ein Tipp</div>
+          <div class="variant"><strong>B</strong> Sitzhaltung, Sitzhoehe, erste Erfahrungen</div>
+          <div class="variant"><strong>C</strong> {{ first_name }}, so findest du die richtige Sitzposition</div>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>Tutorial-Video</h3>
+        <p>YouTube: So waehlst du das passende Meditationskissen<br>
+        <a href="https://www.youtube.com/watch?v=bCjr0Paz7xQ" target="_blank" style="color:#5C6B5A;font-size:13px;">youtu.be/bCjr0Paz7xQ</a></p>
+      </div>
+      <div class="info-block">
+        <h3>Praxis-Erfahrung Box</h3>
+        <p>Konditionierung erklaert: Koerper lernt den Ort kennen, kommt schneller zur Ruhe.</p>
+      </div>
+      <div class="checklist">
+        <h3>Freigabe-Checkliste</h3>
+        <label><input type="checkbox"> YouTube-Link funktioniert</label>
+        <label><input type="checkbox"> Thumbnail laedt korrekt</label>
+        <label><input type="checkbox"> Play-Icon Overlay sichtbar</label>
+        <label><input type="checkbox"> Outlook-Fallback getestet</label>
+      </div>
+    </div>
+    <div>
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span>Vorschau: E2 Meditation Tutorial</span>
+          <a href="emails/e2_meditation_tutorial.html" target="_blank">In neuem Tab &rarr;</a>
+        </div>
+        <iframe src="emails/e2_meditation_tutorial.html" title="E2 Meditation Tutorial"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ======================================================= -->
+<!-- E3 A                                                      -->
+<!-- ======================================================= -->
+<div class="email-section" id="e3-a">
+  <div class="email-header">
+    <div class="email-badge">E3 / A</div>
+    <div>
+      <div class="email-title">Founder Story: Yoga stellte sein Leben auf den Kopf</div>
+      <div class="email-subtitle">
+        <span class="tag tag-all">Alle Pfade</span>
+        <span class="tag tag-ab">A/B/C-Test</span>
+        Versand: Tag 7 nach Placed Order
+      </div>
+    </div>
+  </div>
+
+  <div class="email-content">
+    <div>
+      <div class="info-block">
+        <h3>Ziel</h3>
+        <p>Vertrauen durch Gruender-Geschichte. Warum Lotuscrafts existiert &mdash; nicht als Marketing-Story, sondern als echte Motivation.</p>
+      </div>
+      <div class="info-block">
+        <h3>Subject Lines</h3>
+        <div class="subjects">
+          <div class="variant"><strong>A</strong> Yoga stellte sein Leben auf den Kopf</div>
+          <div class="variant"><strong>B</strong> Warum ich Lotuscrafts gegruendet habe</div>
+          <div class="variant"><strong>C</strong> 2006, erste Yogastunde &mdash; was danach passierte</div>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>Milestones Wolfgang</h3>
+        <ul>
+          <li>2006: Erste Yogastunde</li>
+          <li>2010: Sivananda Teacher Training am Ganges (30 Tage)</li>
+          <li>2011: Gruendung Lotuscrafts, allein, Wien</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>CTA</h3>
+        <p>Sekundaer-CTA: MEHR ÜBER UNS &rarr; lotuscrafts.com/pages/ueber-uns</p>
+      </div>
+      <div class="todo-box">
+        <h3>Offene TODOs</h3>
+        <ul>
+          <li>Hero-Bild: Wolfgang im Kopfstand (Sirsasana) oder ruhige Yoga-Praxis-Szene — Creative Team</li>
+          <li>Alternativ: poetisches Editorial-Bild, das den Claim visuell traegt</li>
+        </ul>
+      </div>
+      <div class="checklist">
+        <h3>Freigabe-Checkliste</h3>
+        <label><input type="checkbox"> Hero-Bild vorhanden und eingesetzt</label>
+        <label><input type="checkbox"> CTA-URL geprueft</label>
+        <label><input type="checkbox"> Zitate korrekt attributiert</label>
+      </div>
+    </div>
+    <div>
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span>Vorschau: E3-A Founder Story</span>
+          <a href="emails/e3_variante_a_founder.html" target="_blank">In neuem Tab &rarr;</a>
+        </div>
+        <iframe src="emails/e3_variante_a_founder.html" title="E3 Variante A Founder"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ======================================================= -->
+<!-- E3 B                                                      -->
+<!-- ======================================================= -->
+<div class="email-section" id="e3-b">
+  <div class="email-header">
+    <div class="email-badge">E3 / B</div>
+    <div>
+      <div class="email-title">Team: Die Menschen hinter deinem Paket</div>
+      <div class="email-subtitle">
+        <span class="tag tag-all">Alle Pfade</span>
+        <span class="tag tag-ab">A/B/C-Test</span>
+        Versand: Tag 7 nach Placed Order
+      </div>
+    </div>
+  </div>
+
+  <div class="email-content">
+    <div>
+      <div class="info-block">
+        <h3>Ziel</h3>
+        <p>Vertrauen durch Team-Naehe. Alle praktizieren selbst &mdash; kein Marketing-Claim, sondern Produkt-Entwicklungs-Logik.</p>
+      </div>
+      <div class="info-block">
+        <h3>Subject Lines</h3>
+        <div class="subjects">
+          <div class="variant"><strong>A</strong> Wer bei Lotuscrafts arbeitet &mdash; und warum das zaehlt</div>
+          <div class="variant"><strong>B</strong> Die Menschen hinter deinem Paket</div>
+          <div class="variant"><strong>C</strong> Yogalehrer:innen, die die Produkte selbst einsetzen</div>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>3 Fakten-Kacheln</h3>
+        <ul>
+          <li>Alle praktizieren selbst</li>
+          <li>Wien, 8. Bezirk</li>
+          <li>Seit 2011</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>CTA</h3>
+        <p>Sekundaer-CTA: TEAM KENNENLERNEN &rarr; lotuscrafts.com/pages/ueber-uns</p>
+      </div>
+      <div class="todo-box">
+        <h3>Offene TODOs</h3>
+        <ul>
+          <li>Team-Foto: natuerliche Atmosphaere, Wien-Buero oder Studio/Praxis-Setting &mdash; Creative Team</li>
+          <li>Keine Stock-Photo-Atmosphaere, echte Gesichter, warmes Licht</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span>Vorschau: E3-B Team</span>
+          <a href="emails/e3_variante_b_team.html" target="_blank">In neuem Tab &rarr;</a>
+        </div>
+        <iframe src="emails/e3_variante_b_team.html" title="E3 Variante B Team"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ======================================================= -->
+<!-- E3 C                                                      -->
+<!-- ======================================================= -->
+<div class="email-section" id="e3-c">
+  <div class="email-header">
+    <div class="email-badge">E3 / C</div>
+    <div>
+      <div class="email-title">Community: Lotuscrafts ist mehr als ein Online-Shop</div>
+      <div class="email-subtitle">
+        <span class="tag tag-all">Alle Pfade</span>
+        <span class="tag tag-ab">A/B/C-Test</span>
+        Versand: Tag 7 nach Placed Order
+      </div>
+    </div>
+  </div>
+
+  <div class="email-content">
+    <div>
+      <div class="info-block">
+        <h3>Ziel</h3>
+        <p>Mehrwert jenseits des Produkts: Circle Studio Community mit kostenlosen Online-Kursen (Yoga, Pranayama, Meditation).</p>
+      </div>
+      <div class="info-block">
+        <h3>Subject Lines</h3>
+        <div class="subjects">
+          <div class="variant"><strong>A</strong> Lotuscrafts ist mehr als ein Online-Shop</div>
+          <div class="variant"><strong>B</strong> Kostenlose Yoga-Kurse &mdash; fuer alle Kaeufer:innen</div>
+          <div class="variant"><strong>C</strong> Online-Kurse, Pranayama, Austausch &mdash; kein Abo</div>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>4 Benefits</h3>
+        <ul>
+          <li>Gefuehrte Yoga-Sequenzen</li>
+          <li>Meditations-Practices</li>
+          <li>Pranayama-Einheiten</li>
+          <li>Austausch mit Gleichgesinnten</li>
+        </ul>
+      </div>
+      <div class="info-block">
+        <h3>CTA</h3>
+        <p>Primaer-CTA (gruen): ZUR CIRCLE COMMUNITY &rarr; studio.lotuscrafts.com</p>
+      </div>
+      <div class="todo-box">
+        <h3>Offene TODOs</h3>
+        <ul>
+          <li>Hero-Bild: Community Screenshot oder Person bei Online-Yoga &mdash; Creative Team</li>
+          <li>Sicherstellen dass studio.lotuscrafts.com ohne Login zugaenglich</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span>Vorschau: E3-C Community</span>
+          <a href="emails/e3_variante_c_community.html" target="_blank">In neuem Tab &rarr;</a>
+        </div>
+        <iframe src="emails/e3_variante_c_community.html" title="E3 Variante C Community"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ======================================================= -->
+<!-- E4 YOGA                                                   -->
+<!-- ======================================================= -->
+<div class="email-section" id="e4-yoga">
+  <div class="email-header">
+    <div class="email-badge">E4 / Yoga</div>
+    <div>
+      <div class="email-title">Cross-Sell: Was gut zu deiner Yogamatte passt</div>
+      <div class="email-subtitle">
+        <span class="tag tag-yoga">Yoga-Pfad</span>
+        Versand: Tag 21 nach Placed Order
+      </div>
+    </div>
+  </div>
+
+  <div class="email-content">
+    <div>
+      <div class="info-block">
+        <h3>Ziel</h3>
+        <p>Sanfter Cross-Sell nach 3 Wochen Praxis-Erfahrung. Drei Produkte als Praxis-Empfehlung, nicht als Werbung.</p>
+      </div>
+      <div class="info-block">
+        <h3>Subject Lines</h3>
+        <div class="subjects">
+          <div class="variant"><strong>A</strong> Was gut zur Yogamatte passt &mdash; aus eigener Erfahrung</div>
+          <div class="variant"><strong>B</strong> Diese drei Produkte erhaenzen deine Praxis am haenfigsten</div>
+          <div class="variant"><strong>C</strong> {{ first_name }}, ein Tipp nach drei Wochen auf der Matte</div>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>Produktauswahl</h3>
+        <table class="kv-table">
+          <tr><td>P1</td><td>Bio Yogamatten Spray &middot; €12,95</td></tr>
+          <tr><td>P2</td><td>Yogagurt Bio-Baumwolle &middot; €12,95</td></tr>
+          <tr><td>P3</td><td>Yogablock Kork 2er Set &middot; €29,95</td></tr>
+        </table>
+      </div>
+      <div class="info-block">
+        <h3>Kollektion-CTA</h3>
+        <p>YOGA-ZUBEHÖR ENTDECKEN &rarr; /collections/yoga-zubehoer</p>
+      </div>
+    </div>
+    <div>
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span>Vorschau: E4 Yoga Cross-Sell</span>
+          <a href="emails/e4_yoga_crosssell.html" target="_blank">In neuem Tab &rarr;</a>
+        </div>
+        <iframe src="emails/e4_yoga_crosssell.html" title="E4 Yoga Cross-Sell"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- ======================================================= -->
+<!-- E4 MEDITATION                                             -->
+<!-- ======================================================= -->
+<div class="email-section" id="e4-meditation">
+  <div class="email-header">
+    <div class="email-badge">E4 / Meditation</div>
+    <div>
+      <div class="email-title">Cross-Sell: Was gut zu deinem Meditationskissen passt</div>
+      <div class="email-subtitle">
+        <span class="tag tag-meditation">Meditations-Pfad</span>
+        Versand: Tag 21 nach Placed Order
+      </div>
+    </div>
+  </div>
+
+  <div class="email-content">
+    <div>
+      <div class="info-block">
+        <h3>Ziel</h3>
+        <p>Sanfter Cross-Sell fuer Meditationspraxis-Erweiterung. Fokus auf laengere, tiefere Sessions.</p>
+      </div>
+      <div class="info-block">
+        <h3>Subject Lines</h3>
+        <div class="subjects">
+          <div class="variant"><strong>A</strong> Drei Dinge, die die Praxis noch ruhiger machen</div>
+          <div class="variant"><strong>B</strong> Was gut zum Meditationskissen passt &mdash; nach ein paar Wochen</div>
+          <div class="variant"><strong>C</strong> {{ first_name }}, fuer laengere Sitzungen ein Tipp</div>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>Produktauswahl</h3>
+        <table class="kv-table">
+          <tr><td>P1</td><td>Augenkissen &middot; €27,95</td></tr>
+          <tr><td>P2</td><td>Yogadecke „Savasana" &middot; €44,95</td></tr>
+          <tr><td>P3</td><td>Meditationsmatte Zabuton &middot; €59,95</td></tr>
+        </table>
+      </div>
+      <div class="info-block">
+        <h3>Kollektion-CTA</h3>
+        <p>MEDITATION-ZUBEHÖR ENTDECKEN &rarr; /collections/meditation</p>
+      </div>
+    </div>
+    <div>
+      <div class="preview-wrap">
+        <div class="preview-bar">
+          <span>Vorschau: E4 Meditation Cross-Sell</span>
+          <a href="emails/e4_meditation_crosssell.html" target="_blank">In neuem Tab &rarr;</a>
+        </div>
+        <iframe src="emails/e4_meditation_crosssell.html" title="E4 Meditation Cross-Sell"></iframe>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Lotuscrafts &middot; Post-Purchase Flow Briefing &middot; Stand 03.06.2026 &middot; CRM / Retention
+</footer>
+
+</div>
+</body>
+</html>

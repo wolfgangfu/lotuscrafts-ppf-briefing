@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="de" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="x-apple-disable-message-reformatting">
+<title>Deine Bestellung ist eingegangen</title>
+<!--[if mso]>
+<noscript><xml><o:OfficeDocumentSettings><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript>
+<![endif]-->
+<style type="text/css">
+  body, table, td, p, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
+  table, td { mso-table-lspace: 0pt; mso-table-rspace: 0pt; border-collapse: collapse; }
+  img { -ms-interpolation-mode: bicubic; border: 0; outline: none; text-decoration: none; }
+  body { margin: 0; padding: 0; width: 100% !important; min-width: 100%; }
+  @media only screen and (max-width: 600px) {
+    .email-container { width: 100% !important; max-width: 100% !important; }
+    .mobile-padding { padding: 20px 20px !important; }
+    .mobile-text { font-size: 16px !important; line-height: 26px !important; }
+    .mobile-heading { font-size: 22px !important; line-height: 30px !important; }
+    .btn-table { width: 100% !important; }
+    .btn-td { width: 100% !important; text-align: center !important; }
+  }
+</style>
+</head>
+<body style="margin:0; padding:0; background-color:#F0EDE8; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+
+<!-- Preheader (hidden) -->
+<div style="display:none; max-height:0; overflow:hidden; mso-hide:all;">
+  Bestellnummer {{ event.OrderNumber }} — hier ist dein Tracking-Link -
+</div>
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#F0EDE8;">
+  <tr>
+    <td align="center" style="padding: 20px 0;">
+
+      <table class="email-container" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; background-color:#FAFAF7;">
+
+        <!-- HEADER / LOGO -->
+        <tr>
+          <td style="background-color:#FAFAF7; padding: 32px 40px 24px 40px; text-align: center; border-bottom: 1px solid #E8E4DC;">
+            <a href="https://www.lotuscrafts.com" target="_blank" style="text-decoration:none;">
+              <img src="https://www.lotuscrafts.com/cdn/shop/files/lotuscrafts-logo.svg" alt="Lotuscrafts" width="160" style="height:auto; display:inline-block; width:160px; max-width:100%;">
+            </a>
+          </td>
+        </tr>
+
+        <!-- INTRO -->
+        <tr>
+          <td class="mobile-padding" style="padding: 40px 48px 32px 48px; background-color:#FAFAF7;">
+
+            <p style="margin: 0 0 8px 0; font-size: 13px; line-height: 20px; color: #8A8880; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 500;">
+              Bestellung {{ event.OrderNumber }}
+            </p>
+
+            <h1 class="mobile-heading" style="margin: 0 0 24px 0; font-size: 26px; line-height: 34px; color: #2C2C2C; font-weight: 600; letter-spacing: -0.02em;">
+              Deine Bestellung ist<br>bei uns eingegangen.
+            </h1>
+
+            <p class="mobile-text" style="margin: 0 0 16px 0; font-size: 16px; line-height: 26px; color: #4A4845;">
+              Hallo {{ first_name }},
+            </p>
+
+            <p class="mobile-text" style="margin: 0 0 16px 0; font-size: 16px; line-height: 26px; color: #4A4845;">
+              schön, dass du dich für Lotuscrafts entschieden hast.
+              Dein Paket ist in 2–4 Werktagen bei dir. Sobald es
+              unterwegs ist, bekommst du eine separate Versandbestätigung
+              mit dem Tracking-Link.
+            </p>
+
+            <p class="mobile-text" style="margin: 0 0 32px 0; font-size: 16px; line-height: 26px; color: #4A4845;">
+              Den Tracking-Link kannst du hier schon mal bookmarken:
+            </p>
+
+            <!-- CTA Button (bulletproof) -->
+            <table role="presentation" class="btn-table" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto 0 0;">
+              <tr>
+                <td class="btn-td" align="left" style="border-radius: 4px; background-color: #5C6B5A;">
+                  <!--[if mso]>
+                  <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word"
+                    href="{{ event.TrackingURL }}"
+                    style="height:50px;v-text-anchor:middle;width:240px;"
+                    arcsize="8%" strokecolor="#5C6B5A" fillcolor="#5C6B5A">
+                    <w:anchorlock/>
+                    <center style="color:#ffffff;font-family:sans-serif;font-size:14px;font-weight:600;letter-spacing:0.08em;">SENDUNG VERFOLGEN</center>
+                  </v:roundrect>
+                  <![endif]-->
+                  <!--[if !mso]><!-->
+                  <a href="{{ event.TrackingURL }}" style="display:inline-block; padding:14px 32px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif; font-size:14px; font-weight:600; color:#ffffff; text-decoration:none; border-radius:4px; background-color:#5C6B5A; letter-spacing:0.08em; text-transform:uppercase; mso-hide:all;">
+                    SENDUNG VERFOLGEN
+                  </a>
+                  <!--<![endif]-->
+                </td>
+              </tr>
+            </table>
+
+          </td>
+        </tr>
+
+        <!-- TIPP (kategoriespezifisch) -->
+        {% if event.extra.line_items[0].product_type contains "Meditation" or event.extra.line_items[0].title contains "Meditations" or event.extra.line_items[0].title contains "Zafu" or event.extra.line_items[0].title contains "Zabuton" or event.extra.line_items[0].title contains "Mala" or event.extra.line_items[0].title contains "Augenkissen" %}
+
+        <!-- MEDITATION TIPP -->
+        <tr>
+          <td class="mobile-padding" style="padding: 0 48px 32px 48px; background-color:#FAFAF7;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="padding: 24px 24px; background-color:#F5F1EB; border-radius: 6px; border-left: 3px solid #5C6B5A;">
+                  <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 18px; color: #5C6B5A; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Tipp für den Anfang</p>
+                  <p class="mobile-text" style="margin: 0; font-size: 15px; line-height: 24px; color: #4A4845;">
+                    Wenn dein Meditationskissen ankommt, lass es nach dem
+                    Auspacken kurz aufschütteln und 30 Minuten „atmen".
+                    So entfaltet sich die Füllung optimal — und du bekommst
+                    gleich ein Gefühl dafür, wie die Sitzhöhe für dich passt.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        {% else %}
+
+        <!-- YOGA TIPP -->
+        <tr>
+          <td class="mobile-padding" style="padding: 0 48px 32px 48px; background-color:#FAFAF7;">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+              <tr>
+                <td style="padding: 24px 24px; background-color:#F5F1EB; border-radius: 6px; border-left: 3px solid #5C6B5A;">
+                  <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 18px; color: #5C6B5A; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;">Tipp für den Anfang</p>
+                  <p class="mobile-text" style="margin: 0; font-size: 15px; line-height: 24px; color: #4A4845;">
+                    Wenn deine Yogamatte ankommt, rolle sie nach dem
+                    Auspacken einmal komplett aus und lass sie 24 Stunden
+                    flach liegen. So arbeitet sich das Material in seine
+                    natürliche Form — und die erste Praxis-Session
+                    fühlt sich deutlich besser an.
+                  </p>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        {% endif %}
+
+        <!-- KONTAKT -->
+        <tr>
+          <td class="mobile-padding" style="padding: 0 48px 40px 48px; background-color:#FAFAF7; border-top: 1px solid #E8E4DC;">
+            <p class="mobile-text" style="margin: 24px 0 0 0; font-size: 15px; line-height: 24px; color: #4A4845;">
+              Hast du Fragen zu deiner Bestellung?
+              Schreib uns: <a href="mailto:info@lotuscrafts.com" style="color:#5C6B5A; text-decoration:underline;">info@lotuscrafts.com</a>
+            </p>
+            <p class="mobile-text" style="margin: 16px 0 0 0; font-size: 15px; line-height: 24px; color: #4A4845;">
+              Dein Lotuscrafts-Team
+            </p>
+          </td>
+        </tr>
+
+        <!-- FOOTER -->
+        <tr>
+          <td style="padding: 24px 40px; background-color:#F0EDE8; border-top: 1px solid #E0DBCF;">
+            <p style="margin: 0 0 8px 0; font-size: 12px; line-height: 18px; color: #8A8880; text-align: center;">
+              Diese E-Mail erhältst du, weil du bei Lotuscrafts bestellt hast (§ 7 Abs. 3 UWG).<br>
+              Zukünftige Zusendungen kannst du jederzeit abbestellen:
+              <a href="{% unsubscribe %}" style="color: #5C6B5A; text-decoration: underline;">Abmelden</a>
+            </p>
+            <p style="margin: 8px 0 8px 0; font-size: 12px; line-height: 18px; color: #8A8880; text-align: center;">
+              Lotuscrafts GmbH · Lange Gasse 8/3 · 1080 Wien · Österreich
+            </p>
+            <p style="margin: 0; font-size: 12px; line-height: 18px; color: #8A8880; text-align: center;">
+              <a href="https://www.lotuscrafts.com/policies/privacy-policy" style="color: #8A8880; text-decoration: underline;">Datenschutz</a>
+              &nbsp;|&nbsp;
+              <a href="https://www.lotuscrafts.com/pages/impressum" style="color: #8A8880; text-decoration: underline;">Impressum</a>
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
